@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convex vs Non-Convex Optimization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Convex vs Non-Convex Optimization Explorer</h1>
+        <p>Click on canvas to place particle • Then click Start</p>
+    </div>
+
+    <div class="container">
+        <div class="visualization-grid">
+            <div class="canvas-section">
+                <h2>Convex (Single Minimum)</h2>
+                <canvas id="convexCanvas"></canvas>
+                <div class="stats">
+                    <span title="Number of gradient descent steps taken">Iter: <strong id="convexIter">0</strong></span>
+                    <span title="Current function value (lower is better)">Loss: <strong id="convexLoss">0.00</strong></span>
+                    <span title="Current x position (0 to 1)">Pos: <strong id="convexPos">0.00</strong></span>
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <h2>Non-Convex (Multiple Minima)</h2>
+                <canvas id="nonConvexCanvas"></canvas>
+                <div class="stats">
+                    <span title="Number of gradient descent steps taken">Iter: <strong id="nonConvexIter">0</strong></span>
+                    <span title="Current function value (lower is better)">Loss: <strong id="nonConvexLoss">0.00</strong></span>
+                    <span title="Current x position (0 to 1)">Pos: <strong id="nonConvexPos">0.00</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Learning Rate: <span id="lrValue">0.01</span></label>
+                <input type="range" id="learningRate" min="0.001" max="0.1" step="0.001" value="0.01">
+            </div>
+            <div class="control-group">
+                <label>Speed (ms): <span id="speedValue">50</span></label>
+                <input type="range" id="speed" min="10" max="200" step="10" value="50">
+            </div>
+            <div class="buttons">
+                <button id="startBtn">▶ Start</button>
+                <button id="pauseBtn">⏸ Pause</button>
+                <button id="resetBtn">🔄 Reset</button>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>📊 Understanding the Metrics</h3>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">🔢</div>
+                    <div class="metric-content">
+                        <h4>Iter (Iterations)</h4>
+                        <p>Number of gradient descent steps taken. Each step moves the particle closer to a minimum by following the negative gradient (slope).</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">📉</div>
+                    <div class="metric-content">
+                        <h4>Loss (Function Value)</h4>
+                        <p>The current height/value of the function at the particle's position. <strong>Lower is better!</strong> Goal is to minimize this value.</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">📍</div>
+                    <div class="metric-content">
+                        <h4>Pos (Position)</h4>
+                        <p>Current x-coordinate of the particle (0 to 1). Shows where the particle is along the curve. Watch it move toward the minimum!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
